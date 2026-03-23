@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ore-no</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Syne:wght@700;800&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #1f1f1f;
+      --text: #e8e8e8;
+      --muted: #555;
+      --accent: #c8f060;
+      --danger: #ff4d4d;
+      --radius: 6px;
+    }
+
+    body {
+      width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 16px 18px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+
+    .tagline {
+      font-size: 10px;
+      color: var(--muted);
+      margin-left: auto;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .body {
+      padding: 14px 18px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      padding: 8px 10px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="text"]::placeholder {
+      color: var(--muted);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-add {
+      background: var(--accent);
+      color: #000;
+      font-weight: 500;
+      padding: 8px 14px;
+      white-space: nowrap;
+    }
+
+    .btn-add:hover { opacity: 0.85; }
+
+    .section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .site-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .site-list::-webkit-scrollbar { width: 3px; }
+    .site-list::-webkit-scrollbar-track { background: transparent; }
+    .site-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .site-item {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px 10px;
+      gap: 8px;
+      animation: fadeIn 0.15s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .site-arrow {
+      color: var(--accent);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .site-name {
+      flex: 1;
+      font-size: 12px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-remove {
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 0 2px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .btn-remove:hover { color: var(--danger); }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 28px 0;
+      line-height: 1.8;
+    }
+
+    .status {
+      font-size: 10px;
+      text-align: center;
+      color: var(--accent);
+      padding: 6px 0 2px;
+      min-height: 20px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .status.show { opacity: 1; }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-note {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .redirect-badge {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .redirect-badge span {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ore-no</div>
+    <div class="tagline">redirect engine</div>
+  </header>
+
+  <div class="body">
+    <div class="input-row">
+      <input type="text" id="siteInput" placeholder="youtube.com" />
+      <button class="btn-add" id="addBtn">+ add</button>
+    </div>
+
+    <div class="section-label">blocked sites</div>
+    <div class="site-list" id="siteList"></div>
+    <div class="status" id="status">saved.</div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-note" id="count">0 sites blocked</div>
+    <div class="redirect-badge">→ <span>ore-no.vercel.app</span></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
