@@ -1,6 +1,6 @@
 // background.js — ore-no redirect engine
 
-const REDIRECT_TARGET = "https://ore-no.vercel.app";
+const REDIRECT_TARGET = "https://jawad-dev-1.vercel.app";
 
 // Load blocked sites from storage and rebuild declarativeNetRequest rules
 async function rebuildRules() {
@@ -9,28 +9,34 @@ async function rebuildRules() {
 
   // Remove all existing dynamic rules first
   const existing = await chrome.declarativeNetRequest.getDynamicRules();
-  const existingIds = existing.map(r => r.id);
+  const existingIds = existing.map((r) => r.id);
   if (existingIds.length > 0) {
-    await chrome.declarativeNetRequest.updateDynamicRules({ removeRuleIds: existingIds });
+    await chrome.declarativeNetRequest.updateDynamicRules({
+      removeRuleIds: existingIds,
+    });
   }
 
   if (sites.length === 0) return;
 
   const rules = sites.map((site, index) => {
     // Normalize: strip protocol and www
-    let host = site.replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "").trim();
+    let host = site
+      .replace(/^https?:\/\//i, "")
+      .replace(/^www\./i, "")
+      .replace(/\/$/, "")
+      .trim();
     return {
       id: index + 1,
       priority: 1,
       action: {
         type: "redirect",
-        redirect: { url: REDIRECT_TARGET }
+        redirect: { url: REDIRECT_TARGET },
       },
       condition: {
         // Match exact host and www variant
         regexFilter: `^https?://(www\\.)?${host.replace(/\./g, "\\.")}(/.*)?$`,
-        resourceTypes: ["main_frame"]
-      }
+        resourceTypes: ["main_frame"],
+      },
     };
   });
 
